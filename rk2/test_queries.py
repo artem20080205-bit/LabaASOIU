@@ -1,57 +1,56 @@
-"""Три модульных теста: по одному на каждый запрос."""
+"""Три модульных теста: по одному на каждый запрос А."""
 
 import unittest
+
 from models import CD, Library, CDLibrary
 from queries import query_1, query_2, query_3
 
 
 class QueryTests(unittest.TestCase):
     def setUp(self):
-        # Данные отличаются от демонстрации РК-1.
         self.libraries = [
-            Library(1, "Библиотека 1"),
-            Library(2, "Библиотека 2"),
-            Library(3, "Пустая библиотека"),
+            Library(1, "Южная библиотека"),
+            Library(2, "Архивная БИБЛИОТЕКА"),
+            Library(3, "Фонотека"),
+            Library(4, "Пустая библиотека"),
         ]
         self.cds = [
-            CD(1, "Рок", 70, 1),
-            CD(2, "Альбом", 40, 2),
-            CD(3, "Джаз", 30, 1),
-            CD(4, "Акустика", 50, 2),
+            CD(1, "Рок", 35, 1),
+            CD(2, "Альбом", 15, 2),
+            CD(3, "Джаз", 55, 1),
+            CD(4, "Классика", 65, 3),
+            CD(5, "Рок", 20, 999),
         ]
         self.links = [
-            CDLibrary(1, 2), CDLibrary(2, 1),
-            CDLibrary(2, 2), CDLibrary(3, 1),
+            CDLibrary(1, 2), CDLibrary(2, 1), CDLibrary(2, 2),
+            CDLibrary(3, 3), CDLibrary(4, 1),
         ]
 
     def test_query_1(self):
-        expected = [
-            ("Альбом", "Библиотека 2"),
-            ("Акустика", "Библиотека 2"),
-        ]
-        self.assertEqual(query_1(self.cds, self.libraries), expected)
+        self.assertEqual(query_1(self.cds, self.libraries), [
+            ("Альбом", "Архивная БИБЛИОТЕКА"),
+            ("Классика", "Фонотека"),
+            ("Рок", "Южная библиотека"),
+            ("Джаз", "Южная библиотека"),
+        ])
         self.assertEqual(query_1([], self.libraries), [])
-        self.assertEqual(query_1(self.cds, []), [])
 
     def test_query_2(self):
-        # Минимум отличается от среднего, максимума и суммы.
-        expected = [("Библиотека 1", 30), ("Библиотека 2", 40)]
-        self.assertEqual(query_2(self.cds, self.libraries), expected)
-        self.assertEqual(query_2([], self.libraries), [])
+        self.assertEqual(query_2(self.cds, self.libraries), [
+            ("Южная библиотека", 90),
+            ("Фонотека", 65),
+            ("Архивная БИБЛИОТЕКА", 15),
+            ("Пустая библиотека", 0),
+        ])
         self.assertEqual(query_2(self.cds, []), [])
 
     def test_query_3(self):
-        expected = [
-            ("Альбом", "Библиотека 1"),
-            ("Альбом", "Библиотека 2"),
-            ("Джаз", "Библиотека 1"),
-            ("Рок", "Библиотека 2"),
-        ]
-        self.assertEqual(
-            query_3(self.cds, self.libraries, self.links), expected
-        )
-        self.assertEqual(query_3(self.cds, self.libraries, []), [])
-        self.assertEqual(query_3([], self.libraries, self.links), [])
+        self.assertEqual(query_3(self.cds, self.libraries, self.links), {
+            "Южная библиотека": ["Альбом", "Классика"],
+            "Архивная БИБЛИОТЕКА": ["Рок", "Альбом"],
+            "Пустая библиотека": [],
+        })
+        self.assertEqual(query_3(self.cds, [], self.links), {})
 
 
 if __name__ == "__main__":

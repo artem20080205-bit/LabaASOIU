@@ -1,6 +1,18 @@
-# Лабораторные работы по ПиКЯП
+# Работы по ПиКЯП
 
 Летуновский Артемий Алексеевич, ИУ5-31Б, МГТУ им. Н. Э. Баумана.
+
+[Программа курса, осень 2026 года](https://github.com/ugapanyuk/courses_content/wiki/COURSE_PCPL_MAIN_2026)
+
+| Лабораторная работа | Запуск и исходники | Word | PDF |
+|---|---|---|---|
+| 1. Основные конструкции Python | [lab1](#лабораторная-работа-1) | [Word](lab1/report.docx) | [PDF](lab1/report.pdf) |
+| 2. Асинхронное и параллельное программирование | [lab2](lab2) | [Word](lab2/report.docx) | [PDF](lab2/report.pdf) |
+| 3. Функциональные возможности Python | [lab3](lab3) | [Word](lab3/report.docx) | [PDF](lab3/report.pdf) |
+| 4. Функции и обработка данных в F# | [lab4](lab4) | [Word](lab4/report.docx) | [PDF](lab4/report.pdf) |
+
+ЛР-2 оформлена как инициативная работа по опубликованной теме курса.
+Конкретное условие на странице курса пока отсутствует.
 
 ## Лабораторная работа 1
 
@@ -35,7 +47,7 @@ python lab1/functional.py 1 -5 4
 | Работа | Исходники и запуск | Отчет Word | Отчет PDF |
 |---|---|---|---|
 | РК-1, вариант 14А | [rk1](rk1) | [Word](rk1/report.docx) | [PDF](rk1/report.pdf) |
-| РК-2, рефакторинг 14В | [rk2](rk2) | [Word](rk2/report.docx) | [PDF](rk2/report.pdf) |
+| РК-2, рефакторинг 14А | [rk2](rk2) | [Word](rk2/report.docx) | [PDF](rk2/report.pdf) |
 | ДЗ, консольный список задач на Go | [dz](dz) | [Word](dz/report.docx) | [PDF](dz/report.pdf) |
 
 В каждой папке есть инструкция `README.md` и фактические результаты

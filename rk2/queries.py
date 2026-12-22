@@ -1,37 +1,34 @@
-"""Чистые функции запросов варианта В."""
+"""Запросы варианта 14А, выделенные из программы РК-1."""
 
 
 def query_1(cds, libraries):
-    """Названия дисков на А и библиотеки: один-ко-многим."""
-    return [
-        (cd.title, library.name)
-        for cd in cds
-        for library in libraries
-        if cd.library_id == library.id and cd.title.startswith("А")
-    ]
+    """Пары диск–библиотека по связи один-ко-многим."""
+    return sorted(
+        [(cd.title, library.name)
+         for cd in cds
+         for library in libraries
+         if cd.library_id == library.id],
+        key=lambda row: row[1],
+    )
 
 
 def query_2(cds, libraries):
-    """Библиотеки по минимальной длительности, по возрастанию."""
-    result = []
-    for library in libraries:
-        durations = [
-            cd.duration for cd in cds if cd.library_id == library.id
-        ]
-        if durations:
-            result.append((library.name, min(durations)))
-    return sorted(result, key=lambda row: row[1])
+    """Сумма длительностей по каждой библиотеке, по убыванию."""
+    totals = [
+        (library.name, sum(cd.duration for cd in cds
+                           if cd.library_id == library.id))
+        for library in libraries
+    ]
+    return sorted(totals, key=lambda row: row[1], reverse=True)
 
 
 def query_3(cds, libraries, links):
-    """Все связи многие-ко-многим с сортировкой по дискам."""
-    return sorted(
-        [
-            (cd.title, library.name)
-            for link in links
-            for cd in cds
-            for library in libraries
-            if link.cd_id == cd.id and link.library_id == library.id
-        ],
-        key=lambda row: (row[0], row[1]),
-    )
+    """Библиотеки с искомым фрагментом названия и связи многие-ко-многим."""
+    return {
+        library.name: [
+            cd.title for link in links for cd in cds
+            if link.library_id == library.id and link.cd_id == cd.id
+        ]
+        for library in libraries
+        if "библиотека" in library.name.lower()
+    }
